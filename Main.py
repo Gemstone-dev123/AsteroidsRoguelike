@@ -1,10 +1,8 @@
 import math
 import arcade
-import random
 import ShipFunctions
 import AsteroidFunctions
-
-Screen = "Upgrades"
+import Globals
 
 class Bullet:
     def __init__(self, X, Y, Angle):
@@ -28,12 +26,74 @@ class Ship:
 
         self.DirectionRadians = 0
 
+class Upgrade:
+    def __init__(self, Name, Description, Cost, X, Y, UpgradeFunction):
+        self.Name = Name
+        self.Description = Description
+        self.Cost = Cost
+        self.X = X
+        self.Y = Y
+        self.UpgradeFunction = UpgradeFunction
+
+    def on_draw(self):
+        arcade.draw_lrbt_rectangle_filled(self.X - 20, self.X + 20, self.Y - 20, self.Y + 20, arcade.color.GRAY)
+        arcade.draw_text(str(self.Cost), self.X, self.Y, arcade.color.WHITE, 40 / len(str(self.Cost)), anchor_x="center", anchor_y="center")
+
+class UpgradeScreen(arcade.View):
+    def __init__(self):
+        super().__init__()
+        arcade.set_background_color(arcade.color.BLACK)
+        self.MouseX = 0
+        self.MouseY = 0
+
+        self.Upgrades = {}
+        for UpgradeName, UpgradeData in Globals.AllUpgrades.items():
+            self.Upgrades[UpgradeName] = Upgrade(UpgradeData["Name"], UpgradeData["Description"], UpgradeData["Cost"], UpgradeData["X"], UpgradeData["Y"], UpgradeData["UpgradeFunction"])
+
+    def on_mouse_press(self, X, Y, Button, Modifiers):
+        if 1014 - 200 <= X <= 1014:
+            if 10 <= Y <= 60:
+                Globals.Screen = "Game"
+                Globals.RunTime = 0
+                self.window.show_view(GameScreen())
+        for Upgrade in self.Upgrades:
+            self.Upgrades[Upgrade].on_draw()
+
+            if -20 <= self.Upgrades[Upgrade].X - self.MouseX <= 20:
+                if -20 <= self.Upgrades[Upgrade].Y - self.MouseY <= 20:
+                    if Globals.Points >= self.Upgrades[Upgrade].Cost:
+                        Globals.Points -= self.Upgrades[Upgrade].Cost
+                        self.Upgrades[Upgrade].Cost = int(self.Upgrades[Upgrade].Cost * 2)
+                        Globals.AllUpgrades[self.Upgrades[Upgrade].Name]["Cost"] = self.Upgrades[Upgrade].Cost
+                        self.Upgrades[Upgrade].UpgradeFunction()
+
+    def on_mouse_motion(self, X, Y, DX, DY):
+        self.MouseX = X
+        self.MouseY = Y
+
+    def on_draw(self):
+        self.clear()
+
+        arcade.draw_text("Current points: " + str(Globals.Points), 10, 10, arcade.color.WHITE, 20)
+
+        arcade.draw_line(1014 - 200, 60, 1014, 60, arcade.color.WHITE, 4)
+        arcade.draw_line(1014, 60, 1014, 10, arcade.color.WHITE, 4)
+        arcade.draw_line(1014, 10, 1014 - 200, 10, arcade.color.WHITE, 4)
+        arcade.draw_line(1014 - 200, 10, 1014 - 200, 60, arcade.color.WHITE, 4)
+        arcade.draw_text("Play", 1014 - 100, 35, arcade.color.WHITE, 20, anchor_x="center", anchor_y="center")
+
+        for Upgrade in self.Upgrades:
+            self.Upgrades[Upgrade].on_draw()
+
+            if -20 <= self.Upgrades[Upgrade].X - self.MouseX <= 20:
+                if -20 <= self.Upgrades[Upgrade].Y - self.MouseY <= 20:
+                    arcade.draw_text(self.Upgrades[Upgrade].Name, self.MouseX, self.MouseY - 30, arcade.color.WHITE, 20, anchor_x="center", anchor_y="center")
+                    arcade.draw_text(self.Upgrades[Upgrade].Description, self.MouseX, self.MouseY - 50, arcade.color.WHITE, 20, anchor_x="center", anchor_y="center")
+
 class GameScreen(arcade.View):
     def __init__(self):
         super().__init__()
         arcade.set_background_color(arcade.color.BLACK)
-        self.MaxPoints = 0
-        self.Points = 0
         self.KeysPressed = []
         self.Ship = Ship()
         self.Bullets = []
@@ -54,12 +114,16 @@ class GameScreen(arcade.View):
         ShipFunctions.MoveBullets(self.Bullets)
 
         if len(self.Asteroids) < 10:
-            if random.randint(0, 100) < 2:
-                self.Asteroids.append(AsteroidFunctions.CreateAsteroid())
+            self.Asteroids.append(AsteroidFunctions.CreateAsteroid())
 
         ShipFunctions.GetHit(self, self.Ship, self.Asteroids)
 
-        AsteroidFunctions.Move(self, self.Asteroids, self.Bullets)
+        AsteroidFunctions.Move(self.Asteroids, self.Bullets)
+
+        Globals.RunTime += DeltaTime
+
+        if Globals.RunTime >= Globals.MaxRunTime:
+            self.window.show_view(UpgradeScreen())
 
     def on_draw(self):
         self.clear()
@@ -67,12 +131,15 @@ class GameScreen(arcade.View):
         ShipFunctions.Draw(self.Ship, self.Bullets)
         AsteroidFunctions.Draw(self.Asteroids)
 
-        arcade.draw_text(f"Points: {self.Points}", 10, 10, arcade.color.WHITE, 20)
-        arcade.draw_text(f"Max Points: {self.MaxPoints}", 10, 40, arcade.color.WHITE, 20)
+        global Points
+        arcade.draw_text(f"Points: {Globals.Points}", 10, 10, arcade.color.WHITE, 20)
+
+        arcade.draw_lrbt_rectangle_filled(1014 - 100,1014,10, 20, arcade.color.GRAY)
+        arcade.draw_lrbt_rectangle_filled(1014 - (1 - Globals.RunTime / Globals.MaxRunTime) * 100, 1014, 10, 20, arcade.color.GREEN)
 
 def Main():
     Window = arcade.Window(1024, 764, "Asteroids")
-    Window.show_view(GameScreen())
+    Window.show_view(UpgradeScreen())
     arcade.run()
 
 if __name__ == "__main__":

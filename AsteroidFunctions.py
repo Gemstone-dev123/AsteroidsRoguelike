@@ -1,6 +1,7 @@
 import math
 import arcade
 import random
+import Globals
 
 class Asteroid:
     def __init__(self):
@@ -34,7 +35,7 @@ def CreateAsteroid(Size = 0):
         NewAsteroid.Speed = 4 - Size
     return NewAsteroid
 
-def Move(Self, Asteroids, Bullets):
+def Move(Asteroids, Bullets):
     for Asteroid in Asteroids:
         Asteroid.X += math.cos(Asteroid.Angle) * Asteroid.Speed
         Asteroid.Y += math.sin(Asteroid.Angle) * Asteroid.Speed
@@ -51,9 +52,7 @@ def Move(Self, Asteroids, Bullets):
 
         for Bullet in Bullets:
             if math.hypot(Asteroid.X - Bullet.X, Asteroid.Y - Bullet.Y) <= Asteroid.Size * 20:
-                Self.Points += 10
-                if Self.Points > Self.MaxPoints:
-                    Self.MaxPoints = Self.Points
+                Globals.Points += 10
 
                 Bullets.remove(Bullet)
                 Asteroids.remove(Asteroid)
@@ -73,3 +72,11 @@ def Move(Self, Asteroids, Bullets):
 def Draw(Asteroids):
     for Asteroid in Asteroids:
         arcade.draw_circle_outline(Asteroid.X, Asteroid.Y, Asteroid.Size * 20, arcade.color.WHITE, 2)
+        arcade.draw_circle_outline(Asteroid.X + 1024, Asteroid.Y, Asteroid.Size * 20, arcade.color.WHITE, 2)
+        arcade.draw_circle_outline(Asteroid.X + 1024, Asteroid.Y + 764, Asteroid.Size * 20, arcade.color.WHITE, 2)
+        arcade.draw_circle_outline(Asteroid.X, Asteroid.Y + 764, Asteroid.Size * 20, arcade.color.WHITE, 2)
+        arcade.draw_circle_outline(Asteroid.X - 1024, Asteroid.Y + 764, Asteroid.Size * 20, arcade.color.WHITE, 2)
+        arcade.draw_circle_outline(Asteroid.X - 1024, Asteroid.Y, Asteroid.Size * 20, arcade.color.WHITE, 2)
+        arcade.draw_circle_outline(Asteroid.X - 1024, Asteroid.Y - 764, Asteroid.Size * 20, arcade.color.WHITE, 2)
+        arcade.draw_circle_outline(Asteroid.X, Asteroid.Y - 764, Asteroid.Size * 20, arcade.color.WHITE, 2)
+        arcade.draw_circle_outline(Asteroid.X + 1024, Asteroid.Y - 764, Asteroid.Size * 20, arcade.color.WHITE, 2)

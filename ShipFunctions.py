@@ -1,5 +1,6 @@
 import math
 import arcade
+import Main
 
 def Move(Ship, KeysPressed):
     if arcade.key.LEFT in KeysPressed:
@@ -62,10 +63,11 @@ def GetHit(Self, Ship, Asteroids):
 
             Ship.DirectionRadians = 0
 
-            Self.Points = 0
-
             while len(Asteroids) > 0:
                 Asteroids.pop()
+
+            Self.window.show_view(Main.UpgradeScreen())
+
             break
 
 def Draw(Ship, Bullets):
