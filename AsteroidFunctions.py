@@ -28,11 +28,14 @@ class Asteroid:
 
         self.Speed = 4 - self.Size
 
-def CreateAsteroid(Size = 0):
+        self.Type = 0
+
+def CreateAsteroid(Size = 0, Type = 1):
     NewAsteroid = Asteroid()
     if Size > 0:
         NewAsteroid.Size = Size
         NewAsteroid.Speed = 4 - Size
+        NewAsteroid.Type = Type
     return NewAsteroid
 
 def Move(Asteroids, Bullets):
@@ -58,8 +61,8 @@ def Move(Asteroids, Bullets):
                 Asteroids.remove(Asteroid)
 
                 if Asteroid.Size > 1:
-                    NewAsteroid1 = CreateAsteroid(Asteroid.Size - 1)
-                    NewAsteroid2 = CreateAsteroid(Asteroid.Size - 1)
+                    NewAsteroid1 = CreateAsteroid(Asteroid.Size - 1, Asteroid.Type)
+                    NewAsteroid2 = CreateAsteroid(Asteroid.Size - 1, Asteroid.Type)
                     NewAsteroid1.X = Asteroid.X
                     NewAsteroid1.Y = Asteroid.Y
                     NewAsteroid2.X = Asteroid.X
@@ -69,14 +72,26 @@ def Move(Asteroids, Bullets):
                     Asteroids.append(NewAsteroid1)
                     Asteroids.append(NewAsteroid2)
 
+def DrawAsteroid(X, Y, XOffset, YOffset, Size, Type):
+    if Type == 1:
+        arcade.draw_circle_outline(X + XOffset, Y + YOffset, Size * 20, arcade.color.WHITE, 2)
+    if Type == 2:
+        arcade.draw_polygon_outline([
+            (X + XOffset - Size * 20, Y + YOffset - Size * 10),
+            (X + XOffset + Size * 20, Y + YOffset - Size * 10),
+            (X + XOffset + Size * 10, Y + YOffset + Size * 8),
+            (X + XOffset, Y + YOffset + Size * 10),
+            (X + XOffset - Size * 10, Y + YOffset + Size * 8)
+        ], arcade.color.WHITE, 2)
+
 def Draw(Asteroids):
     for Asteroid in Asteroids:
-        arcade.draw_circle_outline(Asteroid.X, Asteroid.Y, Asteroid.Size * 20, arcade.color.WHITE, 2)
-        arcade.draw_circle_outline(Asteroid.X + 1024, Asteroid.Y, Asteroid.Size * 20, arcade.color.WHITE, 2)
-        arcade.draw_circle_outline(Asteroid.X + 1024, Asteroid.Y + 764, Asteroid.Size * 20, arcade.color.WHITE, 2)
-        arcade.draw_circle_outline(Asteroid.X, Asteroid.Y + 764, Asteroid.Size * 20, arcade.color.WHITE, 2)
-        arcade.draw_circle_outline(Asteroid.X - 1024, Asteroid.Y + 764, Asteroid.Size * 20, arcade.color.WHITE, 2)
-        arcade.draw_circle_outline(Asteroid.X - 1024, Asteroid.Y, Asteroid.Size * 20, arcade.color.WHITE, 2)
-        arcade.draw_circle_outline(Asteroid.X - 1024, Asteroid.Y - 764, Asteroid.Size * 20, arcade.color.WHITE, 2)
-        arcade.draw_circle_outline(Asteroid.X, Asteroid.Y - 764, Asteroid.Size * 20, arcade.color.WHITE, 2)
-        arcade.draw_circle_outline(Asteroid.X + 1024, Asteroid.Y - 764, Asteroid.Size * 20, arcade.color.WHITE, 2)
+        DrawAsteroid(Asteroid.X, Asteroid.Y, 0, 0, Asteroid.Size, Asteroid.Type)
+        DrawAsteroid(Asteroid.X, Asteroid.Y, 1024, 0, Asteroid.Size, Asteroid.Type)
+        DrawAsteroid(Asteroid.X, Asteroid.Y, 1024, 764, Asteroid.Size, Asteroid.Type)
+        DrawAsteroid(Asteroid.X, Asteroid.Y, 0, 764, Asteroid.Size, Asteroid.Type)
+        DrawAsteroid(Asteroid.X, Asteroid.Y, -1024, 764, Asteroid.Size, Asteroid.Type)
+        DrawAsteroid(Asteroid.X, Asteroid.Y, -1024, 0, Asteroid.Size, Asteroid.Type)
+        DrawAsteroid(Asteroid.X, Asteroid.Y, -1024, -764, Asteroid.Size, Asteroid.Type)
+        DrawAsteroid(Asteroid.X, Asteroid.Y, 0, -764, Asteroid.Size, Asteroid.Type)
+        DrawAsteroid(Asteroid.X, Asteroid.Y, 1024, -764, Asteroid.Size, Asteroid.Type)

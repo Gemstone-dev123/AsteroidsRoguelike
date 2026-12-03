@@ -1,19 +1,27 @@
 Points = 0
 RunTime = 0
 MaxRunTime = 10
-Upgrades = {}
-
-def UpgradeTime():
-    global MaxRunTime
-    MaxRunTime += 10
+UFOsEnabled = False
 
 AllUpgrades = {
     "Increase Run Time": {
         "Name": "Increase Run Time",
         "Description": "Increases the game time.",
-        "Cost": 0,
+        "Cost": 100,
         "X": 512,
         "Y": 382,
-        "UpgradeFunction": UpgradeTime
+        "ConnectedTo": -1,
+        "UpgradeFunction": lambda: globals().update({"MaxRunTime": MaxRunTime + 10}),
+        "UpgradeCount": 3
+    },
+    "UFOs": {
+        "Name": "UFOs",
+        "Description": "Adds UFOs, which can shoot at the player.",
+        "Cost": 500,
+        "X": 612,
+        "Y": 382,
+        "ConnectedTo": "Increase Run Time",
+        "UpgradeFunction": lambda: globals().update({"UFOsEnabled": True}),
+        "UpgradeCount": 1
     }
 }
