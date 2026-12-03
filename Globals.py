@@ -16,7 +16,7 @@ AllUpgrades = {
     },
     "UFOs": {
         "Name": "UFOs",
-        "Description": "Adds UFOs, which can shoot at the player.",
+        "Description": "Adds UFOs, which moves faster but deal more points.",
         "Cost": 500,
         "X": 612,
         "Y": 382,

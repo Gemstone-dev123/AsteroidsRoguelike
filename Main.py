@@ -127,7 +127,7 @@ class GameScreen(arcade.View):
         ShipFunctions.MoveBullets(self.Bullets)
 
         if len(self.Asteroids) < 10:
-            if Globals.UFOsEnabled and random.randint(1, 10) == 1:
+            if Globals.UFOsEnabled and random.randint(1, 5) == 1:
                 self.Asteroids.append(AsteroidFunctions.CreateAsteroid(0, 2))
             else:
                 self.Asteroids.append(AsteroidFunctions.CreateAsteroid(0, 1))

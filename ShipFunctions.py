@@ -70,6 +70,36 @@ def GetHit(Self, Ship, Asteroids):
 
             break
 
+def DrawShip(Front, Right, Back, Left, XOffset, YOffset):
+    arcade.draw_line(
+        Front[0] + XOffset,
+        Front[1] + YOffset,
+        Right[0] + XOffset,
+        Right[1] + YOffset,
+        arcade.color.WHITE, 2
+    )
+    arcade.draw_line(
+        Right[0] + XOffset,
+        Right[1] + YOffset,
+        Back[0] + XOffset,
+        Back[1] + YOffset,
+        arcade.color.WHITE, 2
+    )
+    arcade.draw_line(
+        Back[0] + XOffset,
+        Back[1] + YOffset,
+        Left[0] + XOffset,
+        Left[1] + YOffset,
+        arcade.color.WHITE, 2
+    )
+    arcade.draw_line(
+        Left[0] + XOffset,
+        Left[1] + YOffset,
+        Front[0] + XOffset,
+        Front[1] + YOffset,
+        arcade.color.WHITE, 2
+    )
+
 def Draw(Ship, Bullets):
     Front = [
         Ship.X + math.cos(Ship.DirectionRadians) * 20,
@@ -88,34 +118,14 @@ def Draw(Ship, Bullets):
         Ship.Y + math.sin(Ship.DirectionRadians - math.pi / 1.5) * 20
     ]
 
-    arcade.draw_line(
-        Front[0],
-        Front[1],
-        Right[0],
-        Right[1],
-        arcade.color.WHITE, 2
-    )
-    arcade.draw_line(
-        Right[0],
-        Right[1],
-        Back[0],
-        Back[1],
-        arcade.color.WHITE, 2
-    )
-    arcade.draw_line(
-        Back[0],
-        Back[1],
-        Left[0],
-        Left[1],
-        arcade.color.WHITE, 2
-    )
-    arcade.draw_line(
-        Left[0],
-        Left[1],
-        Front[0],
-        Front[1],
-        arcade.color.WHITE, 2
-    )
+    DrawShip(Front, Right, Back, Left, 0, 0)
+    DrawShip(Front, Right, Back, Left, 1024, 0)
+    DrawShip(Front, Right, Back, Left, 1024, 764)
+    DrawShip(Front, Right, Back, Left, 0, 764)
+    DrawShip(Front, Right, Back, Left, -1024, 764)
+    DrawShip(Front, Right, Back, Left, -1024, 0)
+    DrawShip(Front, Right, Back, Left, -1024, -764)
+    DrawShip(Front, Right, Back, Left, 0, -764)
 
     for Bullet in Bullets:
         arcade.draw_line(Bullet.X, Bullet.Y, Bullet.X - math.cos(Bullet.Angle) * 10, Bullet.Y - math.sin(Bullet.Angle) * 10, arcade.color.WHITE, 2)

@@ -25,17 +25,18 @@ class Asteroid:
             self.Angle = math.radians(random.randint(10, 170))
 
         self.Size = random.randint(1, 3)
-
         self.Speed = 4 - self.Size
-
-        self.Type = 0
+        self.Type = 1
 
 def CreateAsteroid(Size = 0, Type = 1):
     NewAsteroid = Asteroid()
     if Size > 0:
         NewAsteroid.Size = Size
+    NewAsteroid.Type = Type
+    if Type == 1:
         NewAsteroid.Speed = 4 - Size
-        NewAsteroid.Type = Type
+    elif Type == 2:
+        NewAsteroid.Speed = 6 - Size
     return NewAsteroid
 
 def Move(Asteroids, Bullets):
@@ -55,7 +56,10 @@ def Move(Asteroids, Bullets):
 
         for Bullet in Bullets:
             if math.hypot(Asteroid.X - Bullet.X, Asteroid.Y - Bullet.Y) <= Asteroid.Size * 20:
-                Globals.Points += 10
+                if Asteroid.Type == 1:
+                    Globals.Points += 10
+                elif Asteroid.Type == 2:
+                    Globals.Points += 40
 
                 Bullets.remove(Bullet)
                 Asteroids.remove(Asteroid)
@@ -75,7 +79,7 @@ def Move(Asteroids, Bullets):
 def DrawAsteroid(X, Y, XOffset, YOffset, Size, Type):
     if Type == 1:
         arcade.draw_circle_outline(X + XOffset, Y + YOffset, Size * 20, arcade.color.WHITE, 2)
-    if Type == 2:
+    elif Type == 2:
         arcade.draw_polygon_outline([
             (X + XOffset - Size * 20, Y + YOffset - Size * 10),
             (X + XOffset + Size * 20, Y + YOffset - Size * 10),
